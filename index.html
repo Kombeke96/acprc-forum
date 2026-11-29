@@ -275,14 +275,14 @@ section{padding-block:2.5rem;position:relative}
 .spk-ph svg{width:88px;height:88px;stroke:rgba(255,255,255,.45);fill:none;stroke-width:1.4}
 .spk-badge{position:absolute;z-index:2;top:14px;left:14px;display:inline-flex;align-items:center;gap:.4rem;padding:.4rem .8rem .4rem .65rem;border-radius:10px;background:linear-gradient(135deg,#e7c779,#c8993f);color:#0d1f44;font-weight:800;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 4px 12px rgba(0,0,0,.25)}
 .spk-badge svg{width:15px;height:15px;stroke:#0d1f44;fill:none;stroke-width:2}
-.spk-body{display:flex;flex-direction:column;flex:1;padding:.2rem 1.25rem 1.2rem;text-align:center}
+.spk-body{display:flex;flex-direction:column;flex:1;padding:.35rem 1.4rem 1.3rem;text-align:center}
 .spk-name{margin:0;font-size:22px;line-height:1.2;font-weight:700;color:var(--navy);font-family:var(--font)}
-.spk-role{margin:.45rem 0 0;font-size:.88rem;line-height:1.5;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.spk-bio{margin:.4rem 0 0;font-size:.82rem;line-height:1.5;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.spk-theme{margin-top:auto;padding-top:.9rem}
-.spk-theme .rule{height:1px;background:linear-gradient(90deg,transparent,#c8993f,transparent);margin:0 0 .75rem}
-.spk-theme small{display:inline-block;margin-bottom:.45rem;padding:.2rem .65rem;border-radius:99px;background:rgba(200,153,63,.14);font-size:.64rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8f6619}
-.spk-theme p{margin:0;font-size:.92rem;line-height:1.35;font-weight:700;color:var(--navy)}
+.spk-name:after{content:"";display:block;width:36px;height:2px;margin:.7rem auto 0;border-radius:2px;background:#c8993f}
+.spk-role{margin:.7rem 0 1.1rem;font-size:.88rem;line-height:1.6;color:#4a5878;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.spk-theme{margin:auto -1.4rem -1.3rem;padding:1rem 1.4rem 1.2rem;background:linear-gradient(180deg,#f6f8fc,#eef2f9);border-top:1px solid rgba(200,153,63,.5)}
+.spk-theme .rule{display:none}
+.spk-theme small{display:block;margin-bottom:.4rem;font-size:.64rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#a77a25}
+.spk-theme p{margin:0;font-size:.92rem;line-height:1.4;font-weight:600;color:var(--navy);font-style:italic}
 .spk-card.is-soon .spk-photo{background:linear-gradient(160deg,#16284f,#23468a)}
 .spk-card.is-soon .spk-body{justify-content:center;padding-bottom:1.6rem}
 .spk-card .soon{align-self:center;margin-top:.6rem}
@@ -1148,7 +1148,6 @@ body.adm .blobs{display:none}
             <div class="f"><label for="spkOrg">Organisation</label><input id="spkOrg" type="text" maxlength="160" autocomplete="off"></div>
             <div class="f"><label for="spkTheme">Thème d’intervention</label><input id="spkTheme" type="text" maxlength="200" autocomplete="off"></div>
           </div>
-          <div class="f"><label for="spkBio">Détails (biographie)</label><textarea id="spkBio" maxlength="800" rows="4"></textarea></div>
           <div class="spk-checks">
             <label><input type="checkbox" id="spkConf"> <span>Cette personne a confirmé sa venue</span></label>
             <label><input type="checkbox" id="spkPanel"> <span>Dévoiler sur le site (à activer le jour J)</span></label>
@@ -2210,7 +2209,7 @@ body.adm .blobs{display:none}
     if(x){
       b.appendChild(el('h3','spk-name',x.nom));
       var role=x.fonction+(x.org?(x.fonction?', ':'')+x.org:'');if(role)b.appendChild(el('p','spk-role',role));
-      if(x.bio)b.appendChild(el('p','spk-bio',x.bio));
+      
       if(x.theme){var t=el('div','spk-theme');t.appendChild(el('div','rule'));t.appendChild(el('small',null,tr('Thème d’intervention')));t.appendChild(el('p',null,x.theme));b.appendChild(t)}
     }else b.appendChild(el('span','soon',tr('Bientôt annoncé')));
     c.appendChild(b);return c;
@@ -3146,7 +3145,7 @@ body.adm .blobs{display:none}
       it.appendChild(pl);
       var bar=mk('div','cta-row');
       function act(label,fn){var b=mk('button','btn btn-sm',tr(label));b.type='button';b.addEventListener('click',function(){b.disabled=true;Promise.resolve(fn()).catch(function(){toast('Action impossible pour le moment.')}).then(function(){b.disabled=false})});bar.appendChild(b)}
-      act('Modifier',function(){spkEdit=x;spkBlob=null;$('spkNom').value=x.nom;spkSetStatut(x.statut);$('spkFonction').value=x.fonction||'';$('spkOrg').value=x.organisation||'';$('spkTheme').value=x.theme||'';$('spkBio').value=x.bio||'';$('spkConf').checked=!!x.confirme;$('spkPanel').checked=!!x.en_panel;spkAvatar($('spkAv'),spkUrl(x.photo_path));$('spkFormTitle').textContent=tr('Modifier')+' : '+x.nom;$('spkMsg').textContent='';spkRights();spkOpen()});
+      act('Modifier',function(){spkEdit=x;spkBlob=null;$('spkNom').value=x.nom;spkSetStatut(x.statut);$('spkFonction').value=x.fonction||'';$('spkOrg').value=x.organisation||'';$('spkTheme').value=x.theme||'';$('spkConf').checked=!!x.confirme;$('spkPanel').checked=!!x.en_panel;spkAvatar($('spkAv'),spkUrl(x.photo_path));$('spkFormTitle').textContent=tr('Modifier')+' : '+x.nom;$('spkMsg').textContent='';spkRights();spkOpen()});
       if(can('accounts'))act(x.en_panel?'Masquer':'Dévoiler',function(){return dbSend('PATCH','speakers?id=eq.'+x.id,{en_panel:!x.en_panel}).then(function(){toast(x.en_panel?'Profil masqué.':'Profil dévoilé.');spkAdminLoad();spkLoad()})});
       it.appendChild(bar);
       var dl=mk('button','del','×');dl.type='button';dl.title=tr('Supprimer cette personne ?');dl.setAttribute('aria-label',tr('Supprimer cette personne ?'));
@@ -3172,7 +3171,7 @@ body.adm .blobs{display:none}
     var nom=$('spkNom').value.trim(),m=$('spkMsg'),b=$('spkBtn');
     if(nom.length<2){setErr($('spkNom'),'Indiquez le nom et le prénom.');$('spkNom').focus();return}
     setErr($('spkNom'),'');b.disabled=true;m.textContent='';
-    var row={nom:nom,statut:$('spkStatut').value.trim()||'Intervenant',fonction:$('spkFonction').value.trim()||null,organisation:$('spkOrg').value.trim()||null,theme:$('spkTheme').value.trim()||null,bio:$('spkBio').value.trim()||null,confirme:$('spkConf').checked};
+    var row={nom:nom,statut:$('spkStatut').value.trim()||'Intervenant',fonction:$('spkFonction').value.trim()||null,organisation:$('spkOrg').value.trim()||null,theme:$('spkTheme').value.trim()||null,confirme:$('spkConf').checked};
     if(can('accounts'))row.en_panel=$('spkPanel').checked;
     var old=spkEdit&&spkEdit.photo_path;
     var up=spkBlob?fetch(SB_BASE()+'/storage/v1/object/intervenants/photos/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.jpg',{method:'POST',headers:aH({'Content-Type':'image/jpeg'},AUTH.tok),body:spkBlob}).then(function(r){if(!r.ok)throw new Error('upload');return r.json()}).then(function(j){return String(j.Key||'').replace(/^intervenants\//,'')}):Promise.resolve(null);
