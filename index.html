@@ -2579,6 +2579,7 @@ body.adm .blobs{display:none}
   function pending(){AUTH={tok:null,uid:null};authTab('login');info('Votre demande d’accès est enregistrée. Un super admin doit l’activer avant que vous puissiez vous connecter.')}
   function enter(r,email){
     session={nom:r.nom,email:email,role:r.role,perms:r.role==='proprietaire'?PERM_OWNER:['dashboard'].concat(r.role==='gerant'?['confirm','members','partners']:[],r.can_speakers?['speakers']:[],(r.perms||[]).filter(function(p){return TEAM_PERMS.some(function(t){return t[0]===p})}))};
+    (function(P){var add=function(a){a.forEach(function(x){if(P.indexOf(x)<0)P.push(x)})};if(P.indexOf('confirm')>-1)add(['payments','confirm_profiles','export']);if(P.indexOf('partners')>-1)add(['sponsors']);if(P.indexOf('speakers')>-1)add(['content'])})(session.perms);
     log(ROLE_LBL[r.role],'Connexion',r.nom);
     updateWho();idleReset();loadDash(true);
     var target=allowed(pendingRole)?pendingRole:'tableau';
@@ -2783,9 +2784,9 @@ body.adm .blobs{display:none}
     var sl=$('dbSp');sl.innerHTML='';
     if(!D.sp.length)sl.appendChild(mk('p','fine',tr('Aucune demande de sponsor.')));
     D.sp.forEach(function(s){var it=mk('div','pay-item');var main=mk('div','pi-main');var h=mk('h3',null,s.org+' ');h.appendChild(mk('span','pill '+(s.statut==='ok'?'p-ok':s.statut==='ko'?'p-no':'p-wait'),tr(s.statut==='ok'?'Confirmé':s.statut==='ko'?'Refusé':'À vérifier')));main.appendChild(h);main.appendChild(mk('p','meta',s.contact+' · '+tr(s.tier)+(s.montant?' · '+num(s.montant)+' FCFA':'')+' · '+fdate(s.created_at)));
-      if(can('accounts')&&s.statut==='wait'){var ac=mk('div');ac.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin-top:8px';[['Confirmer',true,'btn btn-sm'],['Refuser',false,'btn btn-sm btn-ghost']].forEach(function(d){var b=mk('button',d[2],tr(d[0]));b.type='button';b.addEventListener('click',function(){decideSp(s,d[1],ac)});ac.appendChild(b)});main.appendChild(ac)}
+      if(can('partners')&&s.statut==='wait'){var ac=mk('div');ac.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin-top:8px';[['Confirmer',true,'btn btn-sm'],['Refuser',false,'btn btn-sm btn-ghost']].forEach(function(d){var b=mk('button',d[2],tr(d[0]));b.type='button';b.addEventListener('click',function(){decideSp(s,d[1],ac)});ac.appendChild(b)});main.appendChild(ac)}
       it.appendChild(main);sl.appendChild(it)});
-    $('dbAcc').hidden=!can('accounts');$('dbCheck').hidden=!can('accounts');setPaint();
+    $('dbAcc').hidden=!can('accounts');$('dbCheck').hidden=!can('accounts');$('dbHist').hidden=!can('confirm');$('dbExport').hidden=!can('confirm');$('dbPay').hidden=!can('confirm');setPaint();
   }
   function showProof(p,host,btn){
     if(host.firstChild){host.innerHTML='';btn.textContent=tr('Voir la capture');return}
