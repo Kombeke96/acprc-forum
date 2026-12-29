@@ -554,6 +554,9 @@ details.pm .perms{margin-top:.5rem}
 .dwrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:22px;margin-top:.8rem}
 .dtbl{width:100%;border-collapse:collapse;font-size:.88rem;min-width:780px}.dtbl th{text-align:left;padding:.8rem 1rem;color:var(--muted);font-weight:600;font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid var(--line);white-space:nowrap}.dtbl td{padding:.7rem 1rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.dtbl tr:last-child td{border-bottom:0}
 @media(max-width:700px){.dtbl{min-width:0}.dtbl thead{display:none}.dtbl tr{display:grid;gap:.25rem;padding:.9rem 1rem;border-bottom:1px solid var(--line)}.dtbl td{display:flex;justify-content:space-between;gap:1rem;padding:.1rem 0!important;border:0!important;text-align:right}.dtbl td::before{content:attr(data-label);color:var(--muted);font-size:.74rem;font-weight:600;text-align:left}}
+/* consignes de règlement */
+.payinfo{margin:1rem 0;padding:1rem 1.1rem;border-radius:14px;background:linear-gradient(165deg,var(--peach),var(--sky));text-align:left;font-size:.9rem;line-height:1.55}
+.payinfo h4{margin:0 0 .4rem;color:var(--navy)}.payinfo p{margin:.35rem 0}.payinfo .payl{margin:.4rem 0;padding-left:1.1rem}.payinfo .payl li{margin:.2rem 0}
 #dbPay .pay-item,#dbSp .pay-item,#staffList .pay-item{grid-template-columns:minmax(0,1fr)}
 .linkbtn{background:none;border:0;color:var(--navy);text-decoration:underline;font:inherit;cursor:pointer;padding:0}
 .fiche-t{font-size:1.25rem;margin-bottom:.2rem}
@@ -950,7 +953,7 @@ body.adm .blobs{display:none}
       <div class="info">
         <div class="faq">
           <details><summary>Puis-je suivre le forum à distance ?</summary><p>Non. Le forum se tient uniquement en présentiel, à Élite Offices, Akwa, Douala. Il n'y a ni inscription ni diffusion à distance.</p></details>
-          <details><summary>Comment régler les frais de participation ?</summary><p>Le règlement se fait directement auprès de l'ACPRC, en indiquant votre numéro de bordereau reçu à l'inscription. Contact : contact@acprc-global.org · +237 6 77 17 12 13 / 6 79 59 21 68.</p></details>
+          <details><summary>Comment régler les frais de participation ?</summary><p>Le règlement se fait directement auprès de l'ACPRC (Mobile Money, virement ou espèces), en indiquant votre numéro de bordereau reçu à l'inscription ; la place est garantie après confirmation du paiement, sous 7 jours. Contact : contact@acprc-global.org · +237 6 77 17 12 13 / 6 79 59 21 68.</p></details>
           <details><summary>Quel tarif s'applique à moi ?</summary><p>Le tarif membre de 25 000 FCFA s'applique aux membres de l'ACPRC. Les autres participants règlent 35 000 FCFA.</p></details>
           <details><summary>Que se passe-t-il si le forum est complet ?</summary><p>Le formulaire devient une liste d'attente. Si l'ACPRC ouvre des places, les personnes en attente sont prévenues dans l'ordre d'inscription.</p></details>
           <details><summary>Puis-je annuler ou modifier mon inscription ?</summary><p>Écrivez à l'équipe de l'ACPRC avec votre nom et votre e-mail d'inscription. Les conditions d'annulation sont précisées dans la confirmation.</p></details>
@@ -1089,7 +1092,7 @@ body.adm .blobs{display:none}
             <h3 id="histT">Historique des inscrits</h3>
             <p class="sub">Tous les inscrits, du plus récent au plus ancien.</p>
             <div class="f" style="max-width:380px;margin-bottom:1rem"><label for="dbQ">Rechercher</label><input id="dbQ" type="search" placeholder="Nom, e-mail ou n° de bordereau" autocomplete="off"></div>
-            <div class="dwrap"><table class="dtbl"><thead><tr><th>N° bordereau</th><th>Nom et prénom</th><th>E-mail</th><th>Membre</th><th>Tarif (FCFA)</th><th>Inscription</th><th>Paiement</th></tr></thead><tbody id="dbRows" data-dyn></tbody></table></div>
+            <div class="dwrap"><table class="dtbl"><thead><tr><th>N° bordereau</th><th>Nom et prénom</th><th>E-mail</th><th>Membre</th><th>Tarif (FCFA)</th><th>Inscription</th><th>Paiement</th><th>Actions</th></tr></thead><tbody id="dbRows" data-dyn></tbody></table></div>
           </div>
         </div>
       </div>
@@ -1278,6 +1281,7 @@ body.adm .blobs{display:none}
             <h3 id="doneTitle">Inscription enregistrée</h3>
             <p id="doneText"></p>
             <div class="recap" id="recap"></div>
+            <div id="payInfo" class="payinfo" data-dyn></div>
             <p class="fine" style="text-align:left">Pour régler votre participation, contactez directement l'ACPRC en indiquant votre numéro de bordereau : contact@acprc-global.org · +237 6 77 17 12 13 / 6 79 59 21 68.</p>
             <div class="cta-row">
               <a class="btn btn-sm btn-ghost" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=RISK%20%26%20COMPLIANCE%20ANNUAL%20FORUM&dates=20270205T080000Z/20270205T120000Z&location=%C3%89lite%20Offices%2C%20Akwa%2C%20Douala&details=1%C3%A8re%20%C3%A9dition%20du%20forum%20annuel%20des%20risques%20et%20de%20la%20conformit%C3%A9.%20Accueil%20d%C3%A8s%2008h30.">Ajouter à mon agenda</a>
@@ -1455,9 +1459,35 @@ body.adm .blobs{display:none}
     $('doneText').textContent=d.wasFull?tr('Merci')+' '+d.prenom+'. '+tr('Vous serez prévenu(e) par e-mail si une place se libère.'):tr('Merci')+' '+d.prenom+', '+tr('votre place est réservée. Il reste à régler votre participation.');
     var rows=[['Événement','RISK & COMPLIANCE ANNUAL FORUM'],['Date','5 février 2027, 09h00 – 13h00'],['Lieu','Élite Offices, Akwa, Douala'],['Tarif applicable',d.price]];
     if(d.bordereau)rows.push(['N° de bordereau',d.bordereau]);
+    renderPayInfo(d);
     var r=$('recap');r.innerHTML='';
     rows.forEach(function(x){var e=document.createElement('div'),s=document.createElement('span'),b=document.createElement('b');s.textContent=tr(x[0]);b.textContent=(x[0]==='Date')?tr(x[1]):x[1];e.appendChild(s);e.appendChild(b);r.appendChild(e)});
   }
+  /* Coordonnées de règlement de l'ACPRC : renseignez les champs, chaque moyen n'apparaît que s'il est rempli. */
+  var PAYINFO={
+    mtn:{num:'',holder:''},
+    orange:{num:'',holder:''},
+    bank:{holder:'',bank:'',iban:'',swift:''},
+    cash:{place:''},
+    proof:{mail:'contact@acprc-global.org',tel:''},
+    days:7
+  };
+  function renderPayInfo(d){
+    var b=$('payInfo');b.innerHTML='';if(d.wasFull)return;
+    b.appendChild(el('h4',null,tr('Régler votre participation')));
+    b.appendChild(el('p',null,tr('Montant à régler')+' : '+d.price));
+    var L=[];
+    if(PAYINFO.mtn.num)L.push(['MTN Mobile Money',PAYINFO.mtn.num+(PAYINFO.mtn.holder?' · '+PAYINFO.mtn.holder:'')]);
+    if(PAYINFO.orange.num)L.push(['Orange Money',PAYINFO.orange.num+(PAYINFO.orange.holder?' · '+PAYINFO.orange.holder:'')]);
+    if(PAYINFO.bank.iban)L.push(['Virement bancaire',[PAYINFO.bank.holder,PAYINFO.bank.bank,PAYINFO.bank.iban,PAYINFO.bank.swift].filter(Boolean).join(' · ')]);
+    if(PAYINFO.cash.place)L.push(['Espèces ou chèque',PAYINFO.cash.place]);
+    if(L.length){var ul=el('ul','payl');L.forEach(function(x){var li=el('li');li.appendChild(el('b',null,tr(x[0])));li.appendChild(document.createTextNode(' : '+x[1]));ul.appendChild(li)});b.appendChild(ul)}
+    else b.appendChild(el('p',null,tr('Les coordonnées de règlement vous sont communiquées par l’ACPRC : contactez-nous en indiquant votre numéro de bordereau.')));
+    b.appendChild(el('p',null,tr('Indiquez impérativement votre numéro de bordereau dans le motif du paiement')+(d.bordereau?' : '+d.bordereau:'')+'.'));
+    b.appendChild(el('p',null,tr('Envoyez ensuite votre preuve de paiement (capture ou récépissé) à')+' '+PAYINFO.proof.mail+(PAYINFO.proof.tel?' '+tr('ou au')+' '+PAYINFO.proof.tel:'')+'. '+tr('Un reçu vous est remis après vérification.')));
+    b.appendChild(el('p','fine',tr('Votre place est garantie après confirmation du paiement, dans un délai de')+' '+PAYINFO.days+' '+tr('jours après l’inscription. Passé ce délai, elle peut être attribuée à la liste d’attente.')));
+  }
+  function frOf(sel){var o=sel.options[sel.selectedIndex];return o&&o.firstChild&&o.firstChild._fr?o.firstChild._fr.trim():sel.value}
   var form=$('form');
   $('payRestart').addEventListener('click',function(e){if(cdLeft($('pEmail').value)>0){e.preventDefault();return}delete emails[$('pEmail').value.trim().toLowerCase()];lastDone=null});
   function setErr(el,m){
@@ -1512,7 +1542,7 @@ body.adm .blobs{display:none}
       queueMail(wasFull?'attente':'facture',{id:reg.id,nom:reg.nom,email:reg.email,membre:reg.membre,tarif:tarifOfReg(reg)});
       log('Visiteur',wasFull?'Inscription sur liste d\u2019attente':'Nouvelle inscription',reg.nom);
       lastDone={pf:{date:new Date().toISOString(),nom:reg.nom,email:reg.email,tel:reg.tel,org:reg.org,fonction:reg.fonction,secteur:reg.secteur,membre:reg.membre,attentes:reg.attentes,tarif:tarifOfReg(reg)},wasFull:wasFull,prenom:$('nom').value.trim().split(' ')[0],price:price,nom:reg.nom,email:reg.email,membre:reg.membre,tarif:tarifOfReg(reg)};
-      sbP.then(function(res){if(res&&res.bordereau){reg.bordereau=res.bordereau;if(typeof res.membre==='boolean'){var dm=reg.membre;reg.membre=res.membre?'Oui':'Non';if(lastDone){if(lastDone.pf){lastDone.pf.decl=dm;lastDone.pf.membre=reg.membre}lastDone.price=res.membre?'25 000 FCFA':'35 000 FCFA'}if(dm==='Oui'&&!res.membre)toast(tr('Votre e-mail ne figure pas dans la liste des membres de l’ACPRC : le tarif non-membre est appliqué.'))}if(lastDone){lastDone.bordereau=res.bordereau;if(res.tarif&&lastDone.pf){lastDone.pf.tarif=Number(res.tarif);lastDone.tarif=Number(res.tarif)}renderDone();if(!$('v-paiement').hidden)prefillPay()}}else if(res&&res.duplicate){toast(tr('Cette adresse e-mail est déjà inscrite et son paiement est déjà enregistré.'))}});
+      sbP.then(function(res){if(res&&res.bordereau){reg.bordereau=res.bordereau;if(typeof res.membre==='boolean'){var dm=reg.membre;reg.membre=res.membre?'Oui':'Non';if(lastDone){if(lastDone.pf){lastDone.pf.decl=dm;lastDone.pf.membre=reg.membre}lastDone.price=res.membre?'25 000 FCFA':'35 000 FCFA'}if(dm==='Oui'&&!res.membre)toast(tr('Votre e-mail ne figure pas dans la liste des membres de l’ACPRC : le tarif non-membre est appliqué.'))}if(lastDone){lastDone.bordereau=res.bordereau;if(res.tarif&&lastDone.pf){lastDone.pf.tarif=Number(res.tarif);lastDone.tarif=Number(res.tarif)}renderDone()}}else if(res&&res.duplicate){toast(tr('Cette adresse e-mail est déjà inscrite et son paiement est déjà enregistré.'))}});
       renderDone();
       renderState();
       setTries(reg.email,0);delete lockAt[lk(reg.email)];saveLock();form.reset();var sb=$('submit');sb.disabled=false;sb.textContent=tr('Je m\'inscris');
@@ -2316,7 +2346,7 @@ body.adm .blobs{display:none}
     var m=$('dbMsg');if(!quiet){m.hidden=false;m.textContent=tr('Chargement des données…')}
     Promise.all([
       dbGet('registrations?select=id,bordereau,nom,email,tel,organisation,fonction,secteur,membre,tarif,statut,attentes,created_at&order=created_at.desc&limit=2000'),
-      dbGet('payments?select=id,registration_id,bordereau,nom,email,tarif,mode,statut,archived,created_at,proof_path&order=created_at.desc&limit=2000'),
+      dbGet('payments?select=id,registration_id,bordereau,nom,email,tarif,mode,statut,archived,created_at,confirmed_at,confirmed_by,proof_path&order=created_at.desc&limit=2000'),
       dbGet('sponsors?select=id,org,contact,tier,montant,mode,statut,created_at&order=created_at.desc&limit=500')
     ]).then(function(x){DASH={reg:x[0]||[],pay:x[1]||[],sp:x[2]||[],at:new Date()};if(!quiet){m.hidden=true;dashPaint()}dashAlert()})
       .catch(function(){if(session){m.hidden=false;m.textContent=tr('Impossible de lire les données. Vérifiez que le script SQL de Supabase a été exécuté.')}});
@@ -2423,7 +2453,7 @@ body.adm .blobs{display:none}
     var pl=$('dbPay');pl.innerHTML='';
     if(!toCheck.length)pl.appendChild(mk('p','fine',tr('Aucun paiement en attente.')));
     toCheck.slice(0,30).forEach(function(p){
-      var it=mk('div','pay-item');var main=mk('div','pi-main');var h=mk('h3',null,p.nom+' ');h.appendChild(mk('span','pill p-wait',tr('À vérifier')));if(!p.registration_id)h.appendChild(mk('span','pill p-no',tr('Sans inscription')));
+      var it=mk('div','pay-item');var main=mk('div','pi-main');var h=mk('h3',null,p.nom+' ');h.appendChild(mk('span','pill p-wait',tr('À vérifier')));if((Date.now()-new Date(p.created_at))/864e5>PAYINFO.days)h.appendChild(mk('span','pill p-no',tr('Délai dépassé')));if(!p.registration_id)h.appendChild(mk('span','pill p-no',tr('Sans inscription')));
       main.appendChild(h);main.appendChild(mk('p','meta',p.email+' · '+tr(p.mode)+' · '+num(p.tarif)+' FCFA'+(p.bordereau?' · '+p.bordereau:'')+' · '+fdate(p.created_at)));
       var pv=mk('div');pv.style.gridColumn='1/-1';
       if(can('confirm')){var bt=mk('button','btn btn-sm btn-ok',tr('Marquer comme payé'));bt.type='button';
@@ -2437,8 +2467,15 @@ body.adm .blobs{display:none}
       var stt=r.statut==='liste'?"Liste d'attente":(r.statut==='paye'||S.ok[r.bordereau])?'Payé':'En attente de paiement';
       var pay=p?(p.statut==='ok'?'Confirmé':p.statut==='ko'?'Refusé':'À vérifier'):((r.statut==='paye'||S.ok[r.bordereau])?'Confirmé':'En attente');
       var LB=['N° bordereau','Nom et prénom','E-mail','Membre','Tarif (FCFA)','Inscription','Paiement'];[r.bordereau,r.nom,r.email,tr(r.membre?'Membre ACPRC':'Non membre'),num(r.tarif),tr(stt),tr(pay)].forEach(function(v,k){var td=mk('td',null,v);td.setAttribute('data-label',tr(LB[k]));tr_.appendChild(td)});
+      var ac=mk('td');ac.setAttribute('data-label',tr('Actions'));
+      if(can('confirm')){
+        if(r.statut==='paye'){var rb=mk('button','btn btn-sm btn-ghost',tr('Reçu'));rb.type='button';rb.addEventListener('click',function(){receiptOpen(r,D)});ac.appendChild(rb);
+          var ub=mk('button','btn btn-sm btn-ghost',tr('Annuler'));ub.type='button';ub.style.marginLeft='.4rem';ub.addEventListener('click',function(){if(!confirm(tr('Annuler ce paiement ? La place sera libérée.')))return;ub.disabled=true;rpcA('mark_registration_paid',{id:r.id,paid:false}).then(function(){toast('Paiement annulé.');loadDash(true)}).catch(function(){toast('Action impossible pour le moment.');ub.disabled=false})});ac.appendChild(ub)}
+        else if(r.statut==='attente'){var pb=mk('button','btn btn-sm btn-ok',tr('Marquer comme payé'));pb.type='button';pb.addEventListener('click',function(){pb.disabled=true;rpcA('mark_registration_paid',{id:r.id,paid:true}).then(function(x){toast(x&&x.done===false&&x.reason==='full'?'Aucune place libre : paiement non enregistré.':'Paiement enregistré.');loadDash(true)}).catch(function(){toast('Action impossible pour le moment.');pb.disabled=false})});ac.appendChild(pb)}
+      }
+      tr_.appendChild(ac);
       tb.appendChild(tr_)});
-    if(!rows.length){var er=mk('tr');var td=mk('td',null,tr('Aucun inscrit.'));td.colSpan=7;er.appendChild(td);tb.appendChild(er)}
+    if(!rows.length){var er=mk('tr');var td=mk('td',null,tr('Aucun inscrit.'));td.colSpan=8;er.appendChild(td);tb.appendChild(er)}
     /* sponsors */
     var sl=$('dbSp');sl.innerHTML='';
     if(!D.sp.length)sl.appendChild(mk('p','fine',tr('Aucune demande de sponsor.')));
@@ -2484,6 +2521,20 @@ body.adm .blobs{display:none}
       dl.save({filename:name,data:blob}).then(function(){toast('Export prêt : le fichier Excel est téléchargé.')}).catch(function(e){if(e&&e.code==='declined')return;toast("Le téléchargement n'a pas pu démarrer.")})}).catch(viaLink)}
     else viaLink();
   }
+  /* ---- reçu imprimable (Enregistrer en PDF depuis la fenêtre d'impression) ---- */
+  function receiptOpen(r,D){
+    var p=null;D.pay.forEach(function(x){if(x.registration_id===r.id&&x.statut==='ok'&&!x.archived)p=x});
+    var esc=function(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+    var n='REC-'+String(r.bordereau).slice(4),d=new Date(p&&p.confirmed_at||Date.now());
+    var h='<!doctype html><html lang="fr"><meta charset="utf-8"><title>Reçu '+esc(n)+'</title><style>body{font:15px/1.5 Arial,sans-serif;color:#15213b;max-width:680px;margin:30px auto;padding:0 20px}.top{background:#0d1f44;color:#fff;padding:18px 22px;border-radius:10px}.top b{font-size:18px}.gold{height:4px;background:#c8993f;margin:0 0 20px}table{width:100%;border-collapse:collapse;margin:16px 0}td{padding:8px 0;border-bottom:1px solid #dfe5f1}td:last-child{text-align:right;font-weight:700}.tot{background:#c8993f;color:#0d1f44;padding:12px 16px;border-radius:8px;display:flex;justify-content:space-between;font-weight:700;font-size:17px}.f{margin-top:26px;font-size:12px;color:#5b6783}button{margin-top:18px;padding:8px 16px}@media print{button{display:none}}</style><body>'+
+    '<div class="top"><b>ACPRC</b> · RISK &amp; COMPLIANCE ANNUAL FORUM<br>Reçu de paiement N° '+esc(n)+'</div><div class="gold"></div>'+
+    '<table><tr><td>Participant</td><td>'+esc(r.nom)+'</td></tr><tr><td>E-mail</td><td>'+esc(r.email)+'</td></tr><tr><td>Identifiant</td><td>'+esc(r.bordereau)+'</td></tr><tr><td>Statut</td><td>'+(r.membre?'Membre de l’ACPRC':'Non-membre')+'</td></tr><tr><td>Mode de paiement</td><td>'+esc((p&&p.mode)||'Paiement direct ACPRC')+'</td></tr><tr><td>Date de confirmation</td><td>'+pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear()+'</td></tr></table>'+
+    '<div class="tot"><span>Montant reçu</span><span>'+num(r.tarif)+' FCFA</span></div>'+
+    '<p>Votre place au RISK &amp; COMPLIANCE ANNUAL FORUM est confirmée : vendredi 5 février 2027, 09h00 – 13h00 (accueil dès 08h30), Élite Offices, Akwa, Douala.</p>'+
+    '<div class="f">ACPRC · contact@acprc-global.org · +237 6 77 17 12 13 / 6 79 59 21 68</div><button onclick="window.print()">Imprimer / Enregistrer en PDF</button></body></html>';
+    var w=window.open('','_blank');if(!w){toast('Autorisez les fenêtres pop-up pour afficher le reçu.');return}
+    w.document.open();w.document.write(h);w.document.close();
+  }
   /* ---- historique des inscrits (fenêtre) ---- */
   function histOpen(){$('histModal').hidden=false;document.body.classList.add('reg-open');dashPaint();$('dbQ').focus()}
   function histClose(){$('histModal').hidden=true;document.body.classList.remove('reg-open')}
@@ -2497,8 +2548,8 @@ body.adm .blobs{display:none}
     var st={attente:'En attente de paiement',paye:'Payé',liste:"Liste d'attente"},ps={wait:'À vérifier',ok:'Confirmé',ko:'Refusé'};
     var reg=[['N° bordereau / facture','Nom et prénom','E-mail','Téléphone','Organisation','Fonction','Secteur','Statut','Tarif (FCFA)','Inscription','Paiement','Attentes ou questions','Date d’inscription']];
     D.reg.slice().reverse().forEach(function(r){var p=payOf(r,D);reg.push([r.bordereau,r.nom,r.email,r.tel,r.organisation,r.fonction,r.secteur,r.membre?'Membre ACPRC':'Non membre',r.tarif,S.ok[r.bordereau]?'Payé':st[r.statut],p?ps[p.statut]:'Aucune preuve',r.attentes||'',fdate(r.created_at)])});
-    var pay=[['N° bordereau','Nom','E-mail','Tarif (FCFA)','Mode de paiement','Statut','Essai archivé','Date']];
-    D.pay.slice().reverse().forEach(function(p){pay.push([p.bordereau||'',p.nom,p.email,p.tarif,p.mode,ps[p.statut],p.archived?'Oui':'Non',fdate(p.created_at)])});
+    var pay=[['N° bordereau','Nom','E-mail','Tarif (FCFA)','Mode de paiement','Statut','Essai archivé','Date','Confirmé par']];
+    D.pay.slice().reverse().forEach(function(p){pay.push([p.bordereau||'',p.nom,p.email,p.tarif,p.mode,ps[p.statut],p.archived?'Oui':'Non',fdate(p.created_at),p.confirmed_by||''])});
     var blob;try{blob=buildXlsx([{name:'Inscrits',rows:reg},{name:'Paiements',rows:pay}])}catch(e){toast("Le téléchargement n'a pas pu démarrer.");return}
     saveBlob('forum-acprc-export-'+d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'.xlsx',blob);
   });
